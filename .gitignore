@@ -1,0 +1,13 @@
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+.vscode/
+*.bak
+~$*
+.env
+.key
+.pem
+EOF
+.clinerules
+*.bak
