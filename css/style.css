@@ -570,12 +570,81 @@ img {
 }
 
 /* 頁尾 */
+/* 頁尾強化設計 */
 .site-footer {
-  padding: 36px 0;
+  padding: 56px 0 36px;
   background-color: var(--bg-card);
   border-top: 1px solid var(--border);
   color: var(--text-muted);
   font-size: 0.875rem;
+}
+
+.footer-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.footer-title {
+  margin: 0 0 8px;
+  font-size: 1.375rem;
+  color: var(--text-primary);
+}
+
+.footer-desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.email-btn {
+  appearance: none;
+  background-color: var(--accent);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.email-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.email-revealed a {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: #ecfdf5;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 24px;
+  line-height: 1.6;
+}
+
+.footer-bottom strong {
+  color: var(--text-primary);
+}
+
+@media (min-width: 768px) {
+  .footer-cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
 }
 
 .footer-inner {
