@@ -111,9 +111,6 @@ img {
   position: relative;
   padding: 64px 0 48px;
   background-color: var(--bg-card);
-  background-image: linear-gradient(rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.96)), url("../assets/images/hero-bg.jpg");
-  background-size: cover;
-  background-position: center;
   border-bottom: 1px solid var(--border);
 }
 
@@ -146,9 +143,60 @@ img {
 
 .hero-subtitle {
   margin: 0 0 20px;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   color: var(--text-secondary);
   font-weight: 500;
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+  padding: 8px 0;
+}
+
+.metric-item {
+  border-right: 1px solid var(--border);
+  padding-right: 16px;
+}
+
+.metric-item:last-child {
+  border-right: none;
+}
+
+.metric-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.metric-label {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.hero-banner {
+  margin: 32px 0 0;
+}
+
+.hero-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.hero-banner figcaption {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+  text-align: right;
 }
 
 .hero-summary {
@@ -576,6 +624,15 @@ img {
 }
 
 @media (max-width: 640px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .metric-item:nth-child(2n) {
+    border-right: none;
+  }
+
   .header-inner {
     flex-wrap: wrap;
     padding: 12px 20px;
