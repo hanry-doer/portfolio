@@ -1,15 +1,24 @@
 :root {
-  --bg-page: #f8faf9;
-  --bg-card: #ffffff;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --accent: #1b4332;
-  --accent-hover: #2d6a4f;
-  --border: #d9e2ec;
-  --radius: 12px;
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", "Noto Serif TC", Georgia, serif;
+  --bg-page: #F4F2EE;
+  --bg-card: #FAF9F6;
+  --text-primary: #1C1F1D;
+  /* 主標題與內文：帶極微綠調的深炭色，閱讀不刺眼 */
+  --text-secondary: #434744;
+  /* 副標與說明文字：溫潤深灰 */
+  --text-muted: #6E726E;
+  /* 輔助資訊與標籤：柔和中灰 */
+  --accent: #1E3F35;
+  /* 主強調色：墨綠 */
+  --accent-hover: #142B24;
+  /* 懸停深墨綠 */
+  --accent-soft: #E8ECE9;
+  /* 柔和淺灰綠（取代原本亮眼的 #ecfdf5） */
+  --border: #D8D5CD;
+  --radius: 4px;
+  --shadow-sm: none;
+  --shadow-md: none;
   --max-width: 1080px;
 }
 
@@ -25,7 +34,7 @@ html {
 
 body {
   margin: 0;
-  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.7;
   color: var(--text-primary);
@@ -56,12 +65,12 @@ img {
   padding: 0 20px;
 }
 
-/* 導覽列 */
+/* 導覽列：改為米白半透明，與頁面底色融為一體 */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: rgba(250, 249, 246, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -109,23 +118,25 @@ img {
 /* Hero 個人簡介區 */
 .hero {
   position: relative;
-  padding: 64px 0 48px;
+  padding: 28px 0 24px;
   background-color: var(--bg-card);
   border-bottom: 1px solid var(--border);
 }
 
+/* Hero 小標籤：換成低彩度淺灰綠 */
 .hero-eyebrow {
   display: inline-block;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--accent);
-  background-color: #ecfdf5;
+  background-color: var(--accent-soft);
   padding: 4px 12px;
   border-radius: 999px;
   margin-bottom: 16px;
 }
 
 .hero h1 {
+  font-family: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
   margin: 0 0 12px;
   font-size: 2.25rem;
   line-height: 1.25;
@@ -134,6 +145,9 @@ img {
 
 .hero-name-en {
   display: inline-block;
+  font-style: italic;
+  font-family: Georgia, serif;
+  color: var(--accent);
   font-size: 0.65em;
   font-weight: 500;
   color: var(--text-secondary);
@@ -308,16 +322,20 @@ img {
   object-fit: cover;
 }
 
+/* 預留圖片容器無圖佔位色塊：移除藍色漸層 */
 .media-marketing {
-  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+  background: linear-gradient(135deg, #8C5A2B 0%, #B07D4B 100%);
+  /* 暖琥珀棕 */
 }
 
 .media-pm {
-  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+  background: linear-gradient(135deg, #1E3F35 0%, #345E51 100%);
+  /* 墨綠 */
 }
 
 .media-editorial {
-  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  background: linear-gradient(135deg, #2F3633 0%, #4C5752 100%);
+  /* 深岩灰綠（取代藍色） */
 }
 
 .media-period {
@@ -353,6 +371,7 @@ img {
   font-size: 1.25rem;
   line-height: 1.35;
   color: var(--text-primary);
+  font-family: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
 }
 
 .card-desc {
@@ -480,6 +499,7 @@ img {
   color: var(--accent);
   line-height: 1.2;
   margin-bottom: 8px;
+  font-family: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
 }
 
 .kpi-desc {
@@ -488,10 +508,18 @@ img {
   line-height: 1.5;
 }
 
-/* Lightbox 燈箱放大檢視 */
-.project-content figure img {
-  cursor: zoom-in;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* Lightbox 燈箱：改為溫潤深炭遮罩 */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 24px;
+  background-color: rgba(28, 31, 29, 0.92);
+  backdrop-filter: blur(4px);
 }
 
 .project-content figure img:hover {
@@ -639,11 +667,85 @@ img {
   color: var(--text-primary);
 }
 
+/* 日系雜誌編輯風「關於我」雙欄排版 */
+.about-editorial {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.about-lead {
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.about-list {
+  border-top: none;
+}
+
+.about-row:first-child {
+  padding-top: 0;
+}
+
+.about-row {
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.about-row strong {
+  display: block;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.about-row:last-child {
+  border-bottom: none;
+  /* 移除最後一列底線，避免與下方頁尾分隔線距離太近 */
+}
+
+.about-text h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+#about {
+  border-top: 1px solid var(--border);
+  padding-top: 48px;
+  /* 調整分隔線與「關於我」標題之間的距離 */
+  margin-top: 48px;
+  /* 調整分隔線與上方作品卡片之間的距離 */
+}
+
+.about-row button {
+  appearance: none;
+  background-color: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  margin-top: 4px;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.about-row button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: var(--bg-card);
+}
+
 @media (min-width: 768px) {
-  .footer-cta {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+  .about-editorial {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
   }
 }
 
@@ -656,10 +758,11 @@ img {
 /* 響應式斷點 */
 @media (min-width: 768px) {
   .hero {
-    padding: 80px 0 64px;
+    padding: 32px 0 16px;
   }
 
   .hero h1 {
+    font-family: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
     font-size: 2.75rem;
   }
 
@@ -702,6 +805,7 @@ img {
 
 @media (max-width: 640px) {
   .hero h1 {
+    font-family: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
     font-size: 1.875rem;
   }
 
